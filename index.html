@@ -1,46 +1,141 @@
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIFreeDZ - IA gratuites</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIFreeDZ - 50 IA gratuites</title>
+<meta name="description" content="Découvrez 50 outils d'intelligence artificielle pour écrire, créer des images, coder et travailler gratuitement.">
 <style>
-body{margin:0;font-family:Arial;background:#101827;color:white;text-align:center}
-header{padding:25px;background:#0b1220}
-h1{color:#00e5a0}
-p{color:#cbd5e1}
-.hero{padding:50px 20px}
-.card{background:#1e293b;margin:15px auto;padding:25px;border-radius:15px;max-width:500px}
-a{display:inline-block;background:#00e5a0;color:#101827;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold}
-footer{padding:30px;color:#94a3b8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#071426;color:white}
+header{text-align:center;padding:30px 15px;background:linear-gradient(135deg,#073b79,#7216a8)}
+h1{font-size:36px;margin:5px}
+header p{font-size:17px}
+select,input{padding:13px;border-radius:10px;border:1px solid #34465c;background:#14243a;color:white}
+input{width:90%;max-width:500px;margin:15px auto;display:block}
+nav{text-align:center;padding:10px}
+button{padding:10px 14px;margin:4px;border:0;border-radius:20px;background:#174e83;color:white;cursor:pointer}
+button:hover{background:#8b36dd}
+#count{text-align:center;color:#9bd4ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;padding:15px;max-width:1100px;margin:auto}
+.card{background:#14243a;padding:18px 12px;border:1px solid #263d59;border-radius:14px;text-align:center}
+.card h3{font-size:17px}
+.card p{font-size:13px;color:#b6c5d8;min-height:30px}
+.card a{display:inline-block;background:#6b27c9;color:white;padding:10px 15px;border-radius:9px;text-decoration:none}
+.card a:hover{background:#963fff}
+footer{text-align:center;padding:30px;color:#9caec4}
 </style>
 </head>
 <body>
 <header>
-<h1>AIFreeDZ</h1>
-<p>Les meilleures intelligences artificielles gratuites</p>
+<h1>🌍 AIFreeDZ</h1>
+<p id="subtitle">50 intelligences artificielles pour tous</p>
+<select id="lang" onchange="changeLang()">
+<option value="fr">🇫🇷 Français</option>
+<option value="en">🇬🇧 English</option>
+<option value="ar">🇩🇿 العربية</option>
+</select>
 </header>
-<div class="hero">
-<h2>Découvrez la puissance de l'IA gratuitement</h2>
-<p>Créez, apprenez, travaillez et gagnez du temps avec les outils IA.</p>
-<div class="card">
-<h2>ChatGPT</h2>
-<p>Assistant intelligent pour vos idées et vos projets.</p>
-<a href="https://chatgpt.com">Essayer gratuitement</a>
-</div>
-<div class="card">
-<h2>Canva AI</h2>
-<p>Créez des images, designs et contenus.</p>
-<a href="https://www.canva.com">Découvrir</a>
-</div>
-<div class="card">
-<h2>Microsoft Copilot</h2>
-<p>Un assistant IA pour vos tâches quotidiennes.</p>
-<a href="https://copilot.microsoft.com">Essayer</a>
-</div>
-</div>
+
+<input id="search" placeholder="🔎 Rechercher une IA..." oninput="render()">
+<nav id="filters"></nav>
+<p id="count"></p>
+<div class="grid" id="list"></div>
+
 <footer>
-© 2026 AIFreeDZ - L'intelligence artificielle pour tous
+AIFreeDZ © 2026 - L'intelligence artificielle pour tous
+<p>Les outils sont proposés par leurs éditeurs. Leurs offres gratuites peuvent évoluer.</p>
 </footer>
+
+<script>
+const tools=[
+["ChatGPT","Texte et assistant","https://chatgpt.com","Texte"],
+["Gemini","Assistant intelligent","https://gemini.google.com","Texte"],
+["Microsoft Copilot","Assistant IA","https://copilot.microsoft.com","Texte"],
+["Claude","Écriture et analyse","https://claude.ai","Texte"],
+["Perplexity","Recherche intelligente","https://perplexity.ai","Recherche"],
+["DeepSeek","Assistant IA","https://chat.deepseek.com","Texte"],
+["Mistral Le Chat","Assistant français","https://chat.mistral.ai","Texte"],
+["Poe","Plusieurs assistants IA","https://poe.com","Texte"],
+["HuggingChat","Assistant open source","https://huggingface.co/chat","Texte"],
+["You.com","Recherche IA","https://you.com","Recherche"],
+["Phind","Recherche technique","https://phind.com","Recherche"],
+["NotebookLM","Étude et documents","https://notebooklm.google.com","Étude"],
+["Elicit","Recherche scientifique","https://elicit.com","Étude"],
+["Consensus","Recherche scientifique","https://consensus.app","Étude"],
+["SciSpace","Comprendre les articles","https://scispace.com","Étude"],
+["Gamma","Présentations IA","https://gamma.app","Travail"],
+["Canva","Design et images","https://canva.com","Images"],
+["Adobe Firefly","Création visuelle","https://firefly.adobe.com","Images"],
+["Leonardo AI","Images créatives","https://leonardo.ai","Images"],
+["Ideogram","Images et affiches","https://ideogram.ai","Images"],
+["Recraft","Design graphique","https://recraft.ai","Images"],
+["Playground AI","Création d'images","https://playground.com","Images"],
+["NightCafe","Art IA","https://nightcafe.studio","Images"],
+["Craiyon","Images IA","https://craiyon.com","Images"],
+["Microsoft Designer","Design IA","https://designer.microsoft.com","Images"],
+["Suno","Création musicale","https://suno.com","Musique"],
+["Udio","Musique IA","https://udio.com","Musique"],
+["AIVA","Composition musicale","https://aiva.ai","Musique"],
+["Soundraw","Musique personnalisée","https://soundraw.io","Musique"],
+["ElevenLabs","Voix artificielles","https://elevenlabs.io","Audio"],
+["TTSMaker","Synthèse vocale","https://ttsmaker.com","Audio"],
+["Whisper","Reconnaissance vocale","https://huggingface.co/spaces/openai/whisper","Audio"],
+["DeepL","Traduction","https://deepl.com","Langues"],
+["Google Translate","Traduction multilingue","https://translate.google.com","Langues"],
+["QuillBot","Reformulation","https://quillbot.com","Écriture"],
+["Grammarly","Correction de texte","https://grammarly.com","Écriture"],
+["LanguageTool","Correction multilingue","https://languagetool.org","Écriture"],
+["Wordtune","Amélioration de texte","https://wordtune.com","Écriture"],
+["Rytr","Rédaction IA","https://rytr.me","Écriture"],
+["Writesonic","Contenu et rédaction","https://writesonic.com","Écriture"],
+["GitHub Copilot","Aide au code","https://github.com/features/copilot","Code"],
+["Replit","Programmation IA","https://replit.com","Code"],
+["Blackbox AI","Assistant développeur","https://blackbox.ai","Code"],
+["Codeium","Aide à la programmation","https://codeium.com","Code"],
+["Cursor","Éditeur avec IA","https://cursor.com","Code"],
+["v0","Création d'interfaces","https://v0.dev","Code"],
+["Bolt","Création d'applications","https://bolt.new","Code"],
+["Lovable","Création de sites IA","https://lovable.dev","Code"],
+["VEED","Montage vidéo IA","https://veed.io","Vidéo"],
+["InVideo AI","Création de vidéos","https://invideo.io","Vidéo"]
+];
+
+const categories=["Toutes","Texte","Recherche","Étude","Images","Musique","Audio","Langues","Écriture","Code","Vidéo"];
+let category="Toutes";
+let language="fr";
+
+function changeLang(){
+language=document.getElementById("lang").value;
+document.getElementById("subtitle").textContent=
+language==="en"?"50 AI tools for everyone":
+language==="ar"?"50 أداة ذكاء اصطناعي للجميع":
+"50 intelligences artificielles pour tous";
+document.getElementById("search").placeholder=
+language==="en"?"🔎 Search an AI...":
+language==="ar"?"🔎 ابحث عن ذكاء اصطناعي...":"🔎 Rechercher une IA...";
+render();
+}
+
+document.getElementById("filters").innerHTML=categories.map(c=>
+`<button onclick="category='${c}';render()">${c}</button>`).join("");
+
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+const list=tools.filter(t=>
+(t[0]+" "+t[1]+" "+t[3]).toLowerCase().includes(q)&&
+(category==="Toutes"||t[3]===category));
+document.getElementById("count").textContent=list.length+" IA disponibles";
+document.getElementById("list").innerHTML=list.map(t=>`
+<div class="card">
+<h3>🤖 ${t[0]}</h3>
+<p>${t[1]}</p>
+<a href="${t[2]}" target="_blank" rel="noopener">Ouvrir ↗</a>
+</div>`).join("");
+}
+render();
+</script>
 </body>
 </html>
