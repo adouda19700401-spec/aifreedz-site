@@ -1,12 +1,180 @@
 
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIFreeDZ - 50 IA gratuites</title>
-<meta name="description" content="Découvrez 50 outils d'intelligence artificielle pour écrire, créer des images, coder et travailler gratuitement.">
+<meta name="description" content="50 intelligences artificielles pour tous, en 20 langues.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#071426;color:white}
+header{text-align:center;padding:25px 12px;background:linear-gradient(135deg,#073b79,#7216a8)}
+h1{font-size:34px;margin:8px}
+p{color:#d0deef}
+select,input{padding:13px;border-radius:10px;border:1px solid #34465c;background:#14243a;color:white;font-size:16px}
+select{margin:10px}
+input{width:90%;max-width:500px;margin:18px auto;display:block}
+nav{text-align:center;padding:10px}
+button{padding:10px;margin:4px;border:0;border-radius:20px;background:#174e83;color:white;cursor:pointer}
+button:hover{background:#8b36dd}
+#count{text-align:center;color:#9bd4ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;padding:15px;max-width:1100px;margin:auto}
+.card{background:#14243a;padding:18px 12px;border:1px solid #263d59;border-radius:14px;text-align:center}
+.card h3{font-size:17px}
+.card p{font-size:13px;min-height:30px}
+.card a{display:inline-block;background:#6b27c9;color:white;padding:10px 15px;border-radius:9px;text-decoration:none}
+footer{text-align:center;padding:25px;color:#9caec4}
+</style>
+</head>
+<body>
+<header>
+<h1>🌍 AIFreeDZ</h1>
+<p id="subtitle">50 IA gratuites pour tous</p>
+<select id="lang" onchange="changeLang()">
+<option value="fr">🇫🇷 Français</option>
+<option value="en">🇬🇧 English</option>
+<option value="ar">🇩🇿 العربية</option>
+<option value="es">🇪🇸 Español</option>
+<option value="de">🇩🇪 Deutsch</option>
+<option value="it">🇮🇹 Italiano</option>
+<option value="pt">🇵🇹 Português</option>
+<option value="ru">🇷🇺 Русский</option>
+<option value="tr">🇹🇷 Türkçe</option>
+<option value="zh">🇨🇳 中文</option>
+<option value="ja">🇯🇵 日本語</option>
+<option value="ko">🇰🇷 한국어</option>
+<option value="hi">🇮🇳 हिन्दी</option>
+<option value="id">🇮🇩 Indonesia</option>
+<option value="nl">🇳🇱 Nederlands</option>
+<option value="pl">🇵🇱 Polski</option>
+<option value="uk">🇺🇦 Українська</option>
+<option value="sv">🇸🇪 Svenska</option>
+<option value="fa">🇮🇷 فارسی</option>
+<option value="bn">🇧🇩 বাংলা</option>
+</select>
+</header>
+
+<input id="search" placeholder="🔎 Rechercher une IA..." oninput="render()">
+<nav id="filters"></nav>
+<p id="count"></p>
+<div class="grid" id="list"></div>
+
+<footer>
+AIFreeDZ © 2026 - <span id="foot">L'intelligence artificielle pour tous</span>
+</footer>
+
+<script>
+const tools=[
+["ChatGPT","Assistant IA","https://chatgpt.com","Texte"],
+["Gemini","Assistant IA Google","https://gemini.google.com","Texte"],
+["Copilot","Assistant Microsoft","https://copilot.microsoft.com","Texte"],
+["Claude","Écriture et analyse","https://claude.ai","Texte"],
+["Perplexity","Recherche intelligente","https://perplexity.ai","Recherche"],
+["DeepSeek","Assistant IA","https://chat.deepseek.com","Texte"],
+["Le Chat","Assistant Mistral","https://chat.mistral.ai","Texte"],
+["Poe","Plusieurs assistants","https://poe.com","Texte"],
+["HuggingChat","Assistant open source","https://huggingface.co/chat","Texte"],
+["You.com","Recherche IA","https://you.com","Recherche"],
+["Phind","Recherche technique","https://phind.com","Recherche"],
+["NotebookLM","Étude de documents","https://notebooklm.google.com","Étude"],
+["Elicit","Recherche scientifique","https://elicit.com","Étude"],
+["Consensus","Recherche scientifique","https://consensus.app","Étude"],
+["SciSpace","Articles scientifiques","https://scispace.com","Étude"],
+["Gamma","Présentations IA","https://gamma.app","Travail"],
+["Canva","Design et images","https://canva.com","Images"],
+["Adobe Firefly","Création visuelle","https://firefly.adobe.com","Images"],
+["Leonardo AI","Images créatives","https://leonardo.ai","Images"],
+["Ideogram","Images et affiches","https://ideogram.ai","Images"],
+["Recraft","Design graphique","https://recraft.ai","Images"],
+["Playground AI","Création d'images","https://playground.com","Images"],
+["NightCafe","Art IA","https://nightcafe.studio","Images"],
+["Craiyon","Images IA","https://craiyon.com","Images"],
+["Designer","Design Microsoft","https://designer.microsoft.com","Images"],
+["Suno","Création musicale","https://suno.com","Musique"],
+["Udio","Musique IA","https://udio.com","Musique"],
+["AIVA","Composition musicale","https://aiva.ai","Musique"],
+["Soundraw","Musique personnalisée","https://soundraw.io","Musique"],
+["ElevenLabs","Voix artificielles","https://elevenlabs.io","Audio"],
+["TTSMaker","Synthèse vocale","https://ttsmaker.com","Audio"],
+["Whisper","Reconnaissance vocale","https://huggingface.co/spaces/openai/whisper","Audio"],
+["DeepL","Traduction","https://deepl.com","Langues"],
+["Google Translate","Traduction multilingue","https://translate.google.com","Langues"],
+["QuillBot","Reformulation","https://quillbot.com","Écriture"],
+["Grammarly","Correction de texte","https://grammarly.com","Écriture"],
+["LanguageTool","Correction multilingue","https://languagetool.org","Écriture"],
+["Wordtune","Amélioration de texte","https://wordtune.com","Écriture"],
+["Rytr","Rédaction IA","https://rytr.me","Écriture"],
+["Writesonic","Création de contenu","https://writesonic.com","Écriture"],
+["GitHub Copilot","Aide au code","https://github.com/features/copilot","Code"],
+["Replit","Programmation IA","https://replit.com","Code"],
+["Blackbox AI","Assistant développeur","https://blackbox.ai","Code"],
+["Windsurf","Programmation IA","https://windsurf.com","Code"],
+["Cursor","Éditeur avec IA","https://cursor.com","Code"],
+["v0","Création d'interfaces","https://v0.dev","Code"],
+["Bolt","Création d'applications","https://bolt.new","Code"],
+["Lovable","Création de sites","https://lovable.dev","Code"],
+["VEED","Montage vidéo IA","https://veed.io","Vidéo"],
+["InVideo AI","Création de vidéos","https://invideo.io","Vidéo"]
+];
+
+const translations={
+fr:["50 IA gratuites pour tous","Rechercher une IA...","Toutes","Ouvrir","IA disponibles","Texte","Recherche","Étude","Images","Musique","Audio","Langues","Écriture","Code","Vidéo","Travail","L'intelligence artificielle pour tous"],
+en:["50 free AI tools for everyone","Search AI...","All","Open","AI available","Text","Search","Study","Images","Music","Audio","Languages","Writing","Code","Video","Work","Artificial intelligence for everyone"],
+ar:["50 أداة ذكاء اصطناعي مجانية للجميع","ابحث عن أداة ذكاء اصطناعي","الكل","فتح","أداة متاحة","نص","بحث","دراسة","صور","موسيقى","صوت","لغات","كتابة","برمجة","فيديو","عمل","الذكاء الاصطناعي للجميع"],
+es:["50 IA gratuitas para todos","Buscar IA...","Todas","Abrir","IA disponibles","Texto","Búsqueda","Estudio","Imágenes","Música","Audio","Idiomas","Escritura","Código","Vídeo","Trabajo","Inteligencia artificial para todos"],
+de:["50 kostenlose KI für alle","KI suchen...","Alle","Öffnen","KI verfügbar","Text","Suche","Studium","Bilder","Musik","Audio","Sprachen","Schreiben","Code","Video","Arbeit","Künstliche Intelligenz für alle"],
+it:["50 IA gratuite per tutti","Cerca IA...","Tutte","Apri","IA disponibili","Testo","Ricerca","Studio","Immagini","Musica","Audio","Lingue","Scrittura","Codice","Video","Lavoro","Intelligenza artificiale per tutti"],
+pt:["50 IA gratuitas para todos","Pesquisar IA...","Todas","Abrir","IA disponíveis","Texto","Pesquisa","Estudo","Imagens","Música","Áudio","Idiomas","Escrita","Código","Vídeo","Trabalho","Inteligência artificial para todos"],
+ru:["50 бесплатных ИИ для всех","Поиск ИИ...","Все","Открыть","Доступно ИИ","Текст","Поиск","Учёба","Изображения","Музыка","Аудио","Языки","Письмо","Код","Видео","Работа","Искусственный интеллект для всех"],
+tr:["Herkes için 50 ücretsiz yapay zeka","Yapay zeka ara...","Tümü","Aç","Yapay zeka mevcut","Metin","Arama","Eğitim","Görseller","Müzik","Ses","Diller","Yazı","Kod","Video","İş","Herkes için yapay zeka"],
+zh:["50个免费人工智能工具","搜索人工智能...","全部","打开","个可用工具","文本","搜索","学习","图片","音乐","音频","语言","写作","代码","视频","工作","人人享有人工智能"],
+ja:["50の無料AIツール","AIを検索...","すべて","開く","利用可能なAI","文章","検索","学習","画像","音楽","音声","言語","文章作成","コード","動画","仕事","すべての人にAIを"],
+ko:["모두를 위한 무료 AI 50개","AI 검색...","전체","열기","사용 가능한 AI","텍스트","검색","학습","이미지","음악","오디오","언어","글쓰기","코드","영상","작업","모두를 위한 인공지능"],
+hi:["सभी के लिए 50 मुफ्त AI","AI खोजें...","सभी","खोलें","उपलब्ध AI","टेक्स्ट","खोज","अध्ययन","चित्र","संगीत","ऑडियो","भाषाएँ","लेखन","कोड","वीडियो","काम","सभी के लिए कृत्रिम बुद्धिमत्ता"],
+id:["50 AI gratis untuk semua","Cari AI...","Semua","Buka","AI tersedia","Teks","Pencarian","Belajar","Gambar","Musik","Audio","Bahasa","Menulis","Kode","Video","Kerja","Kecerdasan buatan untuk semua"],
+nl:["50 gratis AI-tools voor iedereen","Zoek AI...","Alle","Openen","AI beschikbaar","Tekst","Zoeken","Studie","Afbeeldingen","Muziek","Audio","Talen","Schrijven","Code","Video","Werk","Kunstmatige intelligentie voor iedereen"],
+pl:["50 darmowych AI dla każdego","Szukaj AI...","Wszystkie","Otwórz","Dostępne AI","Tekst","Szukaj","Nauka","Obrazy","Muzyka","Audio","Języki","Pisanie","Kod","Wideo","Praca","Sztuczna inteligencja dla wszystkich"],
+uk:["50 безкоштовних ШІ для всіх","Пошук ШІ...","Усі","Відкрити","Доступно ШІ","Текст","Пошук","Навчання","Зображення","Музика","Аудіо","Мови","Письмо","Код","Відео","Робота","Штучний інтелект для всіх"],
+sv:["50 gratis AI för alla","Sök AI...","Alla","Öppna","AI tillgängliga","Text","Sök","Studier","Bilder","Musik","Ljud","Språk","Skrivande","Kod","Video","Arbete","Artificiell intelligens för alla"],
+fa:["۵۰ ابزار هوش مصنوعی رایگان","جستجوی هوش مصنوعی","همه","باز کردن","ابزار موجود","متن","جستجو","مطالعه","تصاویر","موسیقی","صدا","زبان‌ها","نوشتن","کدنویسی","ویدیو","کار","هوش مصنوعی برای همه"],
+bn:["সবার জন্য ৫০টি বিনামূল্যের AI","AI খুঁজুন...","সব","খুলুন","টি AI উপলব্ধ","টেক্সট","অনুসন্ধান","পড়াশোনা","ছবি","সঙ্গীত","অডিও","ভাষা","লেখা","কোড","ভিডিও","কাজ","সবার জন্য কৃত্রিম বুদ্ধিমত্তা"]
+};
+
+const categories=["Texte","Recherche","Étude","Images","Musique","Audio","Langues","Écriture","Code","Vidéo","Travail"];
+let category="Toutes";
+
+function changeLang(){
+let lang=document.getElementById("lang").value;
+let t=translations[lang]||translations.fr;
+document.getElementById("subtitle").textContent=t[0];
+document.getElementById("search").placeholder="🔎 "+t[1];
+document.getElementById("foot").textContent=t[16];
+document.documentElement.lang=lang;
+render();
+}
+
+function render(){
+let lang=document.getElementById("lang").value;
+let t=translations[lang]||translations.fr;
+let q=document.getElementById("search").value.toLowerCase();
+let cats=["Toutes",...categories];
+document.getElementById("filters").innerHTML=cats.map((c,i)=>
+`<button onclick="category='${c}';render()">${i===0?t[2]:t[i+4]}</button>`).join("");
+let list=tools.filter(x=>(x.join(" ").toLowerCase().includes(q))&&(category==="Toutes"||x[3]===category));
+document.getElementById("count").textContent=list.length+" "+t[4];
+document.getElementById("list").innerHTML=list.map(x=>`
+<div class="card">
+<h3>🤖 ${x[0]}</h3>
+<p>${x[1]}</p>
+<a href="${x[2]}" target="_blank" rel="noopener">${t[3]} ↗</a>
+</div>`).join("");
+}
+changeLang();
+</script>
+</body>
+</html>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#071426;color:white}
