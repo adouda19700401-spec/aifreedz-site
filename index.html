@@ -1,325 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta name="google-adsense-account" content="ca-pub-648923474748203">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6488923474748203"
-crossorigin="anonymous"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIFreeDZ - 50 IA gratuites</title>
-<meta name="description" content="50 intelligences artificielles pour tous, en 20 langues.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AIFreeDZ — annuaire multilingue d'outils d'intelligence artificielle gratuits ou avec une offre gratuite.">
+<title>AIFreeDZ — Outils IA gratuits</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#071426;color:white}
-header{text-align:center;padding:25px 12px;background:linear-gradient(135deg,#073b79,#7216a8)}
-h1{font-size:34px;margin:8px}
-p{color:#d0deef}
-select,input{padding:13px;border-radius:10px;border:1px solid #34465c;background:#14243a;color:white;font-size:16px}
-select{margin:10px}
-input{width:90%;max-width:500px;margin:18px auto;display:block}
-nav{text-align:center;padding:10px}
-button{padding:10px;margin:4px;border:0;border-radius:20px;background:#174e83;color:white;cursor:pointer}
-button:hover{background:#8b36dd}
-#count{text-align:center;color:#9bd4ff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;padding:15px;max-width:1100px;margin:auto}
-.card{background:#14243a;padding:18px 12px;border:1px solid #263d59;border-radius:14px;text-align:center}
-.card h3{font-size:17px}
-.card p{font-size:13px;min-height:30px}
-.card a{display:inline-block;background:#6b27c9;color:white;padding:10px 15px;border-radius:9px;text-decoration:none}
-footer{text-align:center;padding:25px;color:#9caec4}
+:root{--bg:#0b1020;--panel:#151d33;--text:#edf2ff;--muted:#aab6d3;--accent:#55d6be;--accent2:#7c9cff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(140deg,#0b1020,#101a2f);color:var(--text)}
+header{padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid #26314b}
+.logo{font-size:1.55rem;font-weight:900;letter-spacing:.4px}.logo span{color:var(--accent)}
+select,input{background:#10182b;color:var(--text);border:1px solid #35425f;border-radius:12px;padding:11px 13px;font:inherit}
+.hero{padding:55px 5% 35px;max-width:1100px;margin:auto}.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:0 0 15px}.hero h1 em{color:var(--accent);font-style:normal}.hero p{color:var(--muted);font-size:1.12rem;max-width:680px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{background:var(--accent);color:#07121b;border:0;border-radius:12px;padding:12px 18px;font-weight:800;text-decoration:none;cursor:pointer}
+.controls{display:flex;gap:10px;flex-wrap:wrap;padding:0 5%;max-width:1100px;margin:0 auto 22px}.controls input{flex:1;min-width:210px}
+main{max-width:1100px;margin:auto;padding:0 5% 50px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.sectionhead h2{margin:10px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid #273452;border-radius:16px;padding:18px;display:flex;flex-direction:column;min-height:180px}.card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0 0 15px;flex:1}.tag{font-size:.78rem;color:var(--accent);margin-bottom:9px}.card a{color:var(--accent2);font-weight:700;text-decoration:none}.notice{margin:25px 0;padding:15px;border-radius:12px;background:#18243c;color:var(--muted);font-size:.9rem}
+footer{padding:25px 5%;border-top:1px solid #26314b;color:var(--muted);text-align:center}
+[dir=rtl] header,[dir=rtl] .hero,[dir=rtl] main{text-align:right}
 </style>
 </head>
 <body>
-<header>
-<h1>🌍 AIFreeDZ</h1>
-<p id="subtitle">50 IA gratuites pour tous</p>
-<select id="lang" onchange="changeLang()">
-<option value="fr">🇫🇷 Français</option>
-<option value="en">🇬🇧 English</option>
-<option value="ar">🇩🇿 العربية</option>
-<option value="es">🇪🇸 Español</option>
-<option value="de">🇩🇪 Deutsch</option>
-<option value="it">🇮🇹 Italiano</option>
-<option value="pt">🇵🇹 Português</option>
-<option value="ru">🇷🇺 Русский</option>
-<option value="tr">🇹🇷 Türkçe</option>
-<option value="zh">🇨🇳 中文</option>
-<option value="ja">🇯🇵 日本語</option>
-<option value="ko">🇰🇷 한국어</option>
-<option value="hi">🇮🇳 हिन्दी</option>
-<option value="id">🇮🇩 Indonesia</option>
-<option value="nl">🇳🇱 Nederlands</option>
-<option value="pl">🇵🇱 Polski</option>
-<option value="uk">🇺🇦 Українська</option>
-<option value="sv">🇸🇪 Svenska</option>
-<option value="fa">🇮🇷 فارسی</option>
-<option value="bn">🇧🇩 বাংলা</option>
-</select>
-</header>
-
-<input id="search" placeholder="🔎 Rechercher une IA..." oninput="render()">
-<nav id="filters"></nav>
-<p id="count"></p>
-<div class="grid" id="list"></div>
-
-<section style="max-width:900px;margin:30px auto;padding:20px;background:#14243a;border-radius:15px;color:white;text-align:center">
-<h2>💰 Gagner de l'argent avec l'IA</h2>
-<p>Découvrez des outils intelligents pour travailler, créer et développer vos revenus en ligne.</p>
-<a href="https://www.canva.com/" target="_blank" rel="noopener" style="color:#70c5ff">Découvrir Canva</a>
-<h3>📢 Espace publicitaire</h3>
-<p>Emplacement réservé aux futurs partenaires publicitaires.</p>
-<h3>🌍 À propos de AIFreeDZ</h3>
-<p>AIFreeDZ est un annuaire d'intelligence artificielle pour tous, disponible en plusieurs langues.</p>
-<h3>📩 Contact</h3>
-<p>Pour toute demande ou partenariat : aifreedz.contact@gmail.com</p>
-<h3>🔒 Confidentialité</h3>
-<p>Les outils présentés peuvent appliquer leurs propres règles de confidentialité. AIFreeDZ ne garantit pas leurs services.</p>
-</section>
-
-  <footer>
-AIFreeDZ © 2026 - <span id="foot">L'intelligence artificielle pour tous</span>
-</footer>
-
+<header><div class="logo">AI<span>FreeDZ</span></div><label><span id="langlabel">Langue</span> <select id="language" aria-label="Language"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option><option value="de">Deutsch</option></select></label></header>
+<section class="hero"><h1 id="headline">Découvre les meilleurs <em>outils IA gratuits</em></h1><p id="intro">Un annuaire simple pour trouver des outils d’IA pour écrire, créer des images, faire des vidéos, coder et travailler plus vite.</p><div class="actions"><a class="btn" href="#tools" id="browse">Explorer les outils ↓</a></div></section>
+<div class="controls"><input id="search" placeholder="Rechercher un outil…" aria-label="Search tools"><select id="category" aria-label="Category"><option value="all">Toutes les catégories</option></select></div>
+<main><div class="sectionhead"><h2 id="tooltitle">50 outils IA à découvrir</h2><span id="count"></span></div><div class="grid" id="tools"></div><div class="notice" id="disclaimer">Les outils peuvent proposer une formule gratuite limitée ou changer leurs conditions. Vérifie les détails sur leur site officiel avant utilisation.</div></main>
+<footer id="footer">AIFreeDZ · Annuaire indépendant d’outils IA · Vérifie toujours les offres gratuites et les conditions d’utilisation.</footer>
 <script>
-const tools=[
-["ChatGPT","Assistant IA","https://chatgpt.com","Texte"],
-["Gemini","Assistant IA Google","https://gemini.google.com","Texte"],
-["Copilot","Assistant Microsoft","https://copilot.microsoft.com","Texte"],
-["Claude","Écriture et analyse","https://claude.ai","Texte"],
-["Perplexity","Recherche intelligente","https://perplexity.ai","Recherche"],
-["DeepSeek","Assistant IA","https://chat.deepseek.com","Texte"],
-["Le Chat","Assistant Mistral","https://chat.mistral.ai","Texte"],
-["Poe","Plusieurs assistants","https://poe.com","Texte"],
-["HuggingChat","Assistant open source","https://huggingface.co/chat","Texte"],
-["You.com","Recherche IA","https://you.com","Recherche"],
-["Phind","Recherche technique","https://phind.com","Recherche"],
-["NotebookLM","Étude de documents","https://notebooklm.google.com","Étude"],
-["Elicit","Recherche scientifique","https://elicit.com","Étude"],
-["Consensus","Recherche scientifique","https://consensus.app","Étude"],
-["SciSpace","Articles scientifiques","https://scispace.com","Étude"],
-["Gamma","Présentations IA","https://gamma.app","Travail"],
-["Canva","Design et images","https://canva.com","Images"],
-["Adobe Firefly","Création visuelle","https://firefly.adobe.com","Images"],
-["Leonardo AI","Images créatives","https://leonardo.ai","Images"],
-["Ideogram","Images et affiches","https://ideogram.ai","Images"],
-["Recraft","Design graphique","https://recraft.ai","Images"],
-["Playground AI","Création d'images","https://playground.com","Images"],
-["NightCafe","Art IA","https://nightcafe.studio","Images"],
-["Craiyon","Images IA","https://craiyon.com","Images"],
-["Designer","Design Microsoft","https://designer.microsoft.com","Images"],
-["Suno","Création musicale","https://suno.com","Musique"],
-["Udio","Musique IA","https://udio.com","Musique"],
-["AIVA","Composition musicale","https://aiva.ai","Musique"],
-["Soundraw","Musique personnalisée","https://soundraw.io","Musique"],
-["ElevenLabs","Voix artificielles","https://elevenlabs.io","Audio"],
-["TTSMaker","Synthèse vocale","https://ttsmaker.com","Audio"],
-["Whisper","Reconnaissance vocale","https://huggingface.co/spaces/openai/whisper","Audio"],
-["DeepL","Traduction","https://deepl.com","Langues"],
-["Google Translate","Traduction multilingue","https://translate.google.com","Langues"],
-["QuillBot","Reformulation","https://quillbot.com","Écriture"],
-["Grammarly","Correction de texte","https://grammarly.com","Écriture"],
-["LanguageTool","Correction multilingue","https://languagetool.org","Écriture"],
-["Wordtune","Amélioration de texte","https://wordtune.com","Écriture"],
-["Rytr","Rédaction IA","https://rytr.me","Écriture"],
-["Writesonic","Création de contenu","https://writesonic.com","Écriture"],
-["GitHub Copilot","Aide au code","https://github.com/features/copilot","Code"],
-["Replit","Programmation IA","https://replit.com","Code"],
-["Blackbox AI","Assistant développeur","https://blackbox.ai","Code"],
-["Windsurf","Programmation IA","https://windsurf.com","Code"],
-["Cursor","Éditeur avec IA","https://cursor.com","Code"],
-["v0","Création d'interfaces","https://v0.dev","Code"],
-["Bolt","Création d'applications","https://bolt.new","Code"],
-["Lovable","Création de sites","https://lovable.dev","Code"],
-["VEED","Montage vidéo IA","https://veed.io","Vidéo"],
-["InVideo AI","Création de vidéos","https://invideo.io","Vidéo"]
-];
-
 const translations={
-fr:["50 IA gratuites pour tous","Rechercher une IA...","Toutes","Ouvrir","IA disponibles","Texte","Recherche","Étude","Images","Musique","Audio","Langues","Écriture","Code","Vidéo","Travail","L'intelligence artificielle pour tous"],
-en:["50 free AI tools for everyone","Search AI...","All","Open","AI available","Text","Search","Study","Images","Music","Audio","Languages","Writing","Code","Video","Work","Artificial intelligence for everyone"],
-ar:["50 أداة ذكاء اصطناعي مجانية للجميع","ابحث عن أداة ذكاء اصطناعي","الكل","فتح","أداة متاحة","نص","بحث","دراسة","صور","موسيقى","صوت","لغات","كتابة","برمجة","فيديو","عمل","الذكاء الاصطناعي للجميع"],
-es:["50 IA gratuitas para todos","Buscar IA...","Todas","Abrir","IA disponibles","Texto","Búsqueda","Estudio","Imágenes","Música","Audio","Idiomas","Escritura","Código","Vídeo","Trabajo","Inteligencia artificial para todos"],
-de:["50 kostenlose KI für alle","KI suchen...","Alle","Öffnen","KI verfügbar","Text","Suche","Studium","Bilder","Musik","Audio","Sprachen","Schreiben","Code","Video","Arbeit","Künstliche Intelligenz für alle"],
-it:["50 IA gratuite per tutti","Cerca IA...","Tutte","Apri","IA disponibili","Testo","Ricerca","Studio","Immagini","Musica","Audio","Lingue","Scrittura","Codice","Video","Lavoro","Intelligenza artificiale per tutti"],
-pt:["50 IA gratuitas para todos","Pesquisar IA...","Todas","Abrir","IA disponíveis","Texto","Pesquisa","Estudo","Imagens","Música","Áudio","Idiomas","Escrita","Código","Vídeo","Trabalho","Inteligência artificial para todos"],
-ru:["50 бесплатных ИИ для всех","Поиск ИИ...","Все","Открыть","Доступно ИИ","Текст","Поиск","Учёба","Изображения","Музыка","Аудио","Языки","Письмо","Код","Видео","Работа","Искусственный интеллект для всех"],
-tr:["Herkes için 50 ücretsiz yapay zeka","Yapay zeka ara...","Tümü","Aç","Yapay zeka mevcut","Metin","Arama","Eğitim","Görseller","Müzik","Ses","Diller","Yazı","Kod","Video","İş","Herkes için yapay zeka"],
-zh:["50个免费人工智能工具","搜索人工智能...","全部","打开","个可用工具","文本","搜索","学习","图片","音乐","音频","语言","写作","代码","视频","工作","人人享有人工智能"],
-ja:["50の無料AIツール","AIを検索...","すべて","開く","利用可能なAI","文章","検索","学習","画像","音楽","音声","言語","文章作成","コード","動画","仕事","すべての人にAIを"],
-ko:["모두를 위한 무료 AI 50개","AI 검색...","전체","열기","사용 가능한 AI","텍스트","검색","학습","이미지","음악","오디오","언어","글쓰기","코드","영상","작업","모두를 위한 인공지능"],
-hi:["सभी के लिए 50 मुफ्त AI","AI खोजें...","सभी","खोलें","उपलब्ध AI","टेक्स्ट","खोज","अध्ययन","चित्र","संगीत","ऑडियो","भाषाएँ","लेखन","कोड","वीडियो","काम","सभी के लिए कृत्रिम बुद्धिमत्ता"],
-id:["50 AI gratis untuk semua","Cari AI...","Semua","Buka","AI tersedia","Teks","Pencarian","Belajar","Gambar","Musik","Audio","Bahasa","Menulis","Kode","Video","Kerja","Kecerdasan buatan untuk semua"],
-nl:["50 gratis AI-tools voor iedereen","Zoek AI...","Alle","Openen","AI beschikbaar","Tekst","Zoeken","Studie","Afbeeldingen","Muziek","Audio","Talen","Schrijven","Code","Video","Werk","Kunstmatige intelligentie voor iedereen"],
-pl:["50 darmowych AI dla każdego","Szukaj AI...","Wszystkie","Otwórz","Dostępne AI","Tekst","Szukaj","Nauka","Obrazy","Muzyka","Audio","Języki","Pisanie","Kod","Wideo","Praca","Sztuczna inteligencja dla wszystkich"],
-uk:["50 безкоштовних ШІ для всіх","Пошук ШІ...","Усі","Відкрити","Доступно ШІ","Текст","Пошук","Навчання","Зображення","Музика","Аудіо","Мови","Письмо","Код","Відео","Робота","Штучний інтелект для всіх"],
-sv:["50 gratis AI för alla","Sök AI...","Alla","Öppna","AI tillgängliga","Text","Sök","Studier","Bilder","Musik","Ljud","Språk","Skrivande","Kod","Video","Arbete","Artificiell intelligens för alla"],
-fa:["۵۰ ابزار هوش مصنوعی رایگان","جستجوی هوش مصنوعی","همه","باز کردن","ابزار موجود","متن","جستجو","مطالعه","تصاویر","موسیقی","صدا","زبان‌ها","نوشتن","کدنویسی","ویدیو","کار","هوش مصنوعی برای همه"],
-bn:["সবার জন্য ৫০টি বিনামূল্যের AI","AI খুঁজুন...","সব","খুলুন","টি AI উপলব্ধ","টেক্সট","অনুসন্ধান","পড়াশোনা","ছবি","সঙ্গীত","অডিও","ভাষা","লেখা","কোড","ভিডিও","কাজ","সবার জন্য কৃত্রিম বুদ্ধিমত্তা"]
+fr:{lang:"Langue",headline:'Découvre les meilleurs <em>outils IA gratuits</em>',intro:"Un annuaire simple pour trouver des outils d’IA pour écrire, créer des images, faire des vidéos, coder et travailler plus vite.",browse:"Explorer les outils ↓",search:"Rechercher un outil…",all:"Toutes les catégories",title:"50 outils IA à découvrir",disclaimer:"Les outils peuvent proposer une formule gratuite limitée ou changer leurs conditions. Vérifie les détails sur leur site officiel avant utilisation.",footer:"AIFreeDZ · Annuaire indépendant d’outils IA · Vérifie toujours les offres gratuites et les conditions d’utilisation.",categories:{Writing:"Rédaction",Image:"Images",Video:"Vidéo",Audio:"Audio",Chat:"Assistants",Code:"Programmation",Productivity:"Productivité",Design:"Design"},visit:"Visiter le site officiel"},
+en:{lang:"Language",headline:'Discover the best <em>free AI tools</em>',intro:"A simple directory to find AI tools for writing, image creation, video, coding and productivity.",browse:"Explore tools ↓",search:"Search tools…",all:"All categories",title:"50 AI tools to explore",disclaimer:"Tools may offer limited free plans or change their terms. Check the official website before using.",footer:"AIFreeDZ · Independent AI tools directory · Always check free-plan limits and terms.",categories:{Writing:"Writing",Image:"Images",Video:"Video",Audio:"Audio",Chat:"Assistants",Code:"Coding",Productivity:"Productivity",Design:"Design"},visit:"Visit official website"},
+ar:{lang:"اللغة",headline:'اكتشف أفضل <em>أدوات الذكاء الاصطناعي المجانية</em>',intro:"دليل بسيط للعثور على أدوات الذكاء الاصطناعي للكتابة والصور والفيديو والبرمجة والإنتاجية.",browse:"تصفح الأدوات ↓",search:"ابحث عن أداة…",all:"كل الفئات",title:"50 أداة ذكاء اصطناعي",disclaimer:"قد تكون الخطط المجانية محدودة وقد تتغير الشروط. تحقق من الموقع الرسمي قبل الاستخدام.",footer:"AIFreeDZ · دليل مستقل لأدوات الذكاء الاصطناعي · تحقق من حدود الاستخدام والشروط.",categories:{Writing:"الكتابة",Image:"الصور",Video:"الفيديو",Audio:"الصوت",Chat:"مساعدون",Code:"البرمجة",Productivity:"الإنتاجية",Design:"التصميم"},visit:"زيارة الموقع الرسمي"},
+es:{lang:"Idioma",headline:'Descubre las mejores <em>herramientas IA gratis</em>',intro:"Un directorio sencillo de herramientas de IA para escribir, crear imágenes y vídeos, programar y trabajar mejor.",browse:"Explorar herramientas ↓",search:"Buscar herramienta…",all:"Todas las categorías",title:"50 herramientas IA",disclaimer:"Las herramientas pueden tener planes gratuitos limitados o cambiar sus condiciones. Consulta la web oficial.",footer:"AIFreeDZ · Directorio independiente de IA · Comprueba siempre los límites y condiciones.",categories:{Writing:"Escritura",Image:"Imágenes",Video:"Vídeo",Audio:"Audio",Chat:"Asistentes",Code:"Programación",Productivity:"Productividad",Design:"Diseño"},visit:"Visitar sitio oficial"},
+de:{lang:"Sprache",headline:'Entdecke die besten <em>kostenlosen KI-Tools</em>',intro:"Ein einfaches Verzeichnis für KI-Tools zum Schreiben, Bilderstellen, Videos, Programmieren und Produktivität.",browse:"Tools entdecken ↓",search:"Tool suchen…",all:"Alle Kategorien",title:"50 KI-Tools entdecken",disclaimer:"Tools können begrenzte kostenlose Tarife anbieten oder Bedingungen ändern. Prüfe die offizielle Website.",footer:"AIFreeDZ · Unabhängiges KI-Verzeichnis · Prüfe kostenlose Limits und Nutzungsbedingungen.",categories:{Writing:"Schreiben",Image:"Bilder",Video:"Video",Audio:"Audio",Chat:"Assistenten",Code:"Programmierung",Productivity:"Produktivität",Design:"Design"},visit:"Offizielle Website"}
 };
-
-const categories=["Texte","Recherche","Étude","Images","Musique","Audio","Langues","Écriture","Code","Vidéo","Travail"];
-let category="Toutes";
-
-function changeLang(){
-let lang=document.getElementById("lang").value;
-let t=translations[lang]||translations.fr;
-document.getElementById("subtitle").textContent=t[0];
-document.getElementById("search").placeholder="🔎 "+t[1];
-document.getElementById("foot").textContent=t[16];
-document.documentElement.lang=lang;
-render();
-}
-
-function render(){
-let lang=document.getElementById("lang").value;
-let t=translations[lang]||translations.fr;
-let q=document.getElementById("search").value.toLowerCase();
-let cats=["Toutes",...categories];
-document.getElementById("filters").innerHTML=cats.map((c,i)=>
-`<button onclick="category='${c}';render()">${i===0?t[2]:t[i+4]}</button>`).join("");
-let list=tools.filter(x=>(x.join(" ").toLowerCase().includes(q))&&(category==="Toutes"||x[3]===category));
-document.getElementById("count").textContent=list.length+" "+t[4];
-document.getElementById("list").innerHTML=list.map(x=>`
-<div class="card">
-<h3>🤖 ${x[0]}</h3>
-<p>${x[1]}</p>
-<a href="${x[2]}" target="_blank" rel="noopener">${t[3]} ↗</a>
-</div>`).join("");
-}
-changeLang();
-</script>
-</body>
-</html>
-
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#071426;color:white}
-header{text-align:center;padding:30px 15px;background:linear-gradient(135deg,#073b79,#7216a8)}
-h1{font-size:36px;margin:5px}
-header p{font-size:17px}
-select,input{padding:13px;border-radius:10px;border:1px solid #34465c;background:#14243a;color:white}
-input{width:90%;max-width:500px;margin:15px auto;display:block}
-nav{text-align:center;padding:10px}
-button{padding:10px 14px;margin:4px;border:0;border-radius:20px;background:#174e83;color:white;cursor:pointer}
-button:hover{background:#8b36dd}
-#count{text-align:center;color:#9bd4ff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;padding:15px;max-width:1100px;margin:auto}
-.card{background:#14243a;padding:18px 12px;border:1px solid #263d59;border-radius:14px;text-align:center}
-.card h3{font-size:17px}
-.card p{font-size:13px;color:#b6c5d8;min-height:30px}
-.card a{display:inline-block;background:#6b27c9;color:white;padding:10px 15px;border-radius:9px;text-decoration:none}
-.card a:hover{background:#963fff}
-footer{text-align:center;padding:30px;color:#9caec4}
-</style>
-</head>
-<body>
-<header>
-<h1>🌍 AIFreeDZ</h1>
-<p id="subtitle">50 intelligences artificielles pour tous</p>
-<select id="lang" onchange="changeLang()">
-<option value="fr">🇫🇷 Français</option>
-<option value="en">🇬🇧 English</option>
-<option value="ar">🇩🇿 العربية</option>
-</select>
-</header>
-
-<input id="search" placeholder="🔎 Rechercher une IA..." oninput="render()">
-<nav id="filters"></nav>
-<p id="count"></p>
-<div class="grid" id="list"></div>
-
-<footer>
-AIFreeDZ © 2026 - L'intelligence artificielle pour tous
-<p>Les outils sont proposés par leurs éditeurs. Leurs offres gratuites peuvent évoluer.</p>
-</footer>
-
-<script>
 const tools=[
-["ChatGPT","Texte et assistant","https://chatgpt.com","Texte"],
-["Gemini","Assistant intelligent","https://gemini.google.com","Texte"],
-["Microsoft Copilot","Assistant IA","https://copilot.microsoft.com","Texte"],
-["Claude","Écriture et analyse","https://claude.ai","Texte"],
-["Perplexity","Recherche intelligente","https://perplexity.ai","Recherche"],
-["DeepSeek","Assistant IA","https://chat.deepseek.com","Texte"],
-["Mistral Le Chat","Assistant français","https://chat.mistral.ai","Texte"],
-["Poe","Plusieurs assistants IA","https://poe.com","Texte"],
-["HuggingChat","Assistant open source","https://huggingface.co/chat","Texte"],
-["You.com","Recherche IA","https://you.com","Recherche"],
-["Phind","Recherche technique","https://phind.com","Recherche"],
-["NotebookLM","Étude et documents","https://notebooklm.google.com","Étude"],
-["Elicit","Recherche scientifique","https://elicit.com","Étude"],
-["Consensus","Recherche scientifique","https://consensus.app","Étude"],
-["SciSpace","Comprendre les articles","https://scispace.com","Étude"],
-["Gamma","Présentations IA","https://gamma.app","Travail"],
-["Canva","Design et images","https://canva.com","Images"],
-["Adobe Firefly","Création visuelle","https://firefly.adobe.com","Images"],
-["Leonardo AI","Images créatives","https://leonardo.ai","Images"],
-["Ideogram","Images et affiches","https://ideogram.ai","Images"],
-["Recraft","Design graphique","https://recraft.ai","Images"],
-["Playground AI","Création d'images","https://playground.com","Images"],
-["NightCafe","Art IA","https://nightcafe.studio","Images"],
-["Craiyon","Images IA","https://craiyon.com","Images"],
-["Microsoft Designer","Design IA","https://designer.microsoft.com","Images"],
-["Suno","Création musicale","https://suno.com","Musique"],
-["Udio","Musique IA","https://udio.com","Musique"],
-["AIVA","Composition musicale","https://aiva.ai","Musique"],
-["Soundraw","Musique personnalisée","https://soundraw.io","Musique"],
-["ElevenLabs","Voix artificielles","https://elevenlabs.io","Audio"],
-["TTSMaker","Synthèse vocale","https://ttsmaker.com","Audio"],
-["Whisper","Reconnaissance vocale","https://huggingface.co/spaces/openai/whisper","Audio"],
-["DeepL","Traduction","https://deepl.com","Langues"],
-["Google Translate","Traduction multilingue","https://translate.google.com","Langues"],
-["QuillBot","Reformulation","https://quillbot.com","Écriture"],
-["Grammarly","Correction de texte","https://grammarly.com","Écriture"],
-["LanguageTool","Correction multilingue","https://languagetool.org","Écriture"],
-["Wordtune","Amélioration de texte","https://wordtune.com","Écriture"],
-["Rytr","Rédaction IA","https://rytr.me","Écriture"],
-["Writesonic","Contenu et rédaction","https://writesonic.com","Écriture"],
-["GitHub Copilot","Aide au code","https://github.com/features/copilot","Code"],
-["Replit","Programmation IA","https://replit.com","Code"],
-["Blackbox AI","Assistant développeur","https://blackbox.ai","Code"],
-["Codeium","Aide à la programmation","https://codeium.com","Code"],
-["Cursor","Éditeur avec IA","https://cursor.com","Code"],
-["v0","Création d'interfaces","https://v0.dev","Code"],
-["Bolt","Création d'applications","https://bolt.new","Code"],
-["Lovable","Création de sites IA","https://lovable.dev","Code"],
-["VEED","Montage vidéo IA","https://veed.io","Vidéo"],
-["InVideo AI","Création de vidéos","https://invideo.io","Vidéo"]
+["ChatGPT","Chat","Assistant IA pour questions, rédaction et idées.","https://chatgpt.com"],
+["Claude","Chat","Assistant pour écrire, analyser et réfléchir.","https://claude.ai"],
+["Google Gemini","Chat","Assistant IA de Google.","https://gemini.google.com"],
+["Microsoft Copilot","Chat","Assistant IA et recherche.","https://copilot.microsoft.com"],
+["Perplexity","Chat","Recherche web avec réponses sourcées.","https://www.perplexity.ai"],
+["Mistral Le Chat","Chat","Assistant IA de Mistral.","https://chat.mistral.ai"],
+["Poe","Chat","Accès à plusieurs assistants IA.","https://poe.com"],
+["HuggingChat","Chat","Discuter avec des modèles ouverts.","https://huggingface.co/chat"],
+["You.com","Chat","Recherche et assistant IA.","https://you.com"],
+["Character.AI","Chat","Conversations avec personnages IA.","https://character.ai"],
+["Grammarly","Writing","Correction et amélioration de textes.","https://www.grammarly.com"],
+["QuillBot","Writing","Paraphrase et outils de rédaction.","https://quillbot.com"],
+["DeepL Write","Writing","Amélioration et reformulation de textes.","https://www.deepl.com/write"],
+["LanguageTool","Writing","Correction grammaticale multilingue.","https://languagetool.org"],
+["Notion AI","Productivity","Aide à la rédaction et organisation.","https://www.notion.so/product/ai"],
+["Canva","Design","Création graphique avec fonctions IA.","https://www.canva.com"],
+["Adobe Express","Design","Création rapide de contenus visuels.","https://www.adobe.com/express"],
+["Microsoft Designer","Design","Conception d’images et de visuels.","https://designer.microsoft.com"],
+["Ideogram","Image","Génération d’images et de textes visuels.","https://ideogram.ai"],
+["Leonardo AI","Image","Création d’images et d’illustrations.","https://leonardo.ai"],
+["Playground AI","Image","Génération et édition d’images.","https://playground.com"],
+["Craiyon","Image","Générateur d’images IA.","https://www.craiyon.com"],
+["Adobe Firefly","Image","Génération créative d’images.","https://firefly.adobe.com"],
+["Clipdrop","Image","Outils IA de retouche et d’image.","https://clipdrop.co"],
+["Pixlr","Image","Éditeur d’images avec fonctions IA.","https://pixlr.com"],
+["Remove.bg","Image","Suppression automatique d’arrière-plan.","https://www.remove.bg"],
+["Runway","Video","Création et édition vidéo IA.","https://runwayml.com"],
+["Pika","Video","Génération de clips vidéo IA.","https://pika.art"],
+["Luma Dream Machine","Video","Génération vidéo à partir de prompts.","https://lumalabs.ai/dream-machine"],
+["CapCut","Video","Montage vidéo avec outils IA.","https://www.capcut.com"],
+["VEED","Video","Édition vidéo et sous-titres IA.","https://www.veed.io"],
+["InVideo AI","Video","Création de vidéos à partir d’idées.","https://invideo.io"],
+["HeyGen","Video","Vidéos avec avatars et voix IA.","https://www.heygen.com"],
+["Synthesia","Video","Vidéos de présentation avec avatars.","https://www.synthesia.io"],
+["ElevenLabs","Audio","Synthèse vocale et audio IA.","https://elevenlabs.io"],
+["Suno","Audio","Création de chansons avec IA.","https://suno.com"],
+["Udio","Audio","Génération musicale IA.","https://udio.com"],
+["Adobe Podcast","Audio","Amélioration de la qualité de voix.","https://podcast.adobe.com"],
+["AIVA","Audio","Composition musicale assistée par IA.","https://www.aiva.ai"],
+["Whisper","Audio","Reconnaissance et transcription audio.","https://github.com/openai/whisper"],
+["GitHub Copilot","Code","Assistant IA pour programmation.","https://github.com/features/copilot"],
+["Codeium / Windsurf","Code","Autocomplétion et aide au code.","https://codeium.com"],
+["Replit","Code","Écrire et exécuter du code en ligne.","https://replit.com"],
+["Cursor","Code","Éditeur de code avec assistant IA.","https://cursor.com"],
+["Phind","Code","Recherche et assistance pour développeurs.","https://www.phind.com"],
+["Zapier","Productivity","Automatisation de tâches et applications.","https://zapier.com"],
+["Make","Productivity","Automatisation visuelle de workflows.","https://www.make.com"],
+["Tome","Productivity","Création de présentations et contenus.","https://tome.app"],
+["Gamma","Productivity","Création de présentations assistée par IA.","https://gamma.app"],
+["Otter.ai","Productivity","Transcription et notes de réunions.","https://otter.ai"]
 ];
-
-const categories=["Toutes","Texte","Recherche","Étude","Images","Musique","Audio","Langues","Écriture","Code","Vidéo"];
-let category="Toutes";
-let language="fr";
-
-function changeLang(){
-language=document.getElementById("lang").value;
-document.getElementById("subtitle").textContent=
-language==="en"?"50 AI tools for everyone":
-language==="ar"?"50 أداة ذكاء اصطناعي للجميع":
-"50 intelligences artificielles pour tous";
-document.getElementById("search").placeholder=
-language==="en"?"🔎 Search an AI...":
-language==="ar"?"🔎 ابحث عن ذكاء اصطناعي...":"🔎 Rechercher une IA...";
-render();
-}
-
-document.getElementById("filters").innerHTML=categories.map(c=>
-`<button onclick="category='${c}';render()">${c}</button>`).join("");
-
-function render(){
-const q=document.getElementById("search").value.toLowerCase();
-const list=tools.filter(t=>
-(t[0]+" "+t[1]+" "+t[3]).toLowerCase().includes(q)&&
-(category==="Toutes"||t[3]===category));
-document.getElementById("count").textContent=list.length+" IA disponibles";
-document.getElementById("list").innerHTML=list.map(t=>`
-<div class="card">
-<h3>🤖 ${t[0]}</h3>
-<p>${t[1]}</p>
-<a href="${t[2]}" target="_blank" rel="noopener">Ouvrir ↗</a>
-</div>`).join("");
-}
-render();
-</script>
-</body>
-</html>
+const lang=document.getElementById("language"),search=document.getElementById("search"),cat=document.getElementById("category"),grid=document.getElementById("tools");
+function applyLang(){let t=translations[lang.value];document.documentElement.lang=lang.value;document.documentElement.dir=lang.value==="ar"?"rtl":"ltr";document.getElementById("langlabel").textContent=t.lang;document.getElementById("headline").innerHTML=t.headline;document.getElementById("intro").textContent=t.intro;document.getElementById("browse").textContent=t.browse;search.placeholder=t.search;document.getElementById("tooltitle").textContent=t.title;document.getElementById("disclaimer").textContent=t.disclaimer;document.getElementById("footer").textContent=t.footer;cat.innerHTML=`<option value="all">${t.all}</option>`+Object.keys(t.categories).map(k=>`<option value="${k}">${t.categories[k]}</option>`).join("");render();}
+function render(){let q=search.value.toLowerCase(),c=cat.value;let shown=tools.filter(x=>(c==="all"||x[1]===c)&&x.join(" ").toLowerCase().includes(q));grid.innerHTML=shown.map(x=>`<article class="card"><div class="tag">${translations[lang.value].categories[x[1]]||x[1]}</div><h3>${x[0]}</h3><p>${x[2]}</p><a href="${x[3]}" target="_blank" rel="noopener noreferrer">${translations[lang.value].visit} ↗</a></article>`).join("");document.getElementById("count").textContent=shown.length+" / 50";}
+lang.addEventListener("change",applyLang);search.addEventListener("input",render);cat.addEventListener("change",render);applyLang();
+</script></body></html>
